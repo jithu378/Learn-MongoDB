@@ -217,8 +217,18 @@ async function conn() {
 
         // const allGames = await games.find({$nor : [{price : {$gt : 1999}},{genre : "Action"}]}).toArray(); // used to display all games // $nor - Returns documents where none of the given conditions are true.
         // console.log(allGames);
+        
+        // const allGames = await games.find({},{projection : {gameName : 1, price : 1, genre : 1}}).toArray(); // only show gameName, price, genre and _id
+        // console.log(allGames);
 
-
+        // const allGames = await games.find({},{projection : {gameName : 1, price : 1, genre : 1, _id : 0}}).toArray(); // only show gameName, price, genre, (hide _id)
+        // console.log(allGames);
+        
+        // const allGames = await games.find({},{projection : {gameName : 0, price : 0, genre : 0, _id : 0}}).toArray(); // hide gameName, price, genre, _id and only show the remaining fields
+        // console.log(allGames);
+        
+        // const allGames = await games.find().sort({price : 1}).toArray(); // sort games in ascending order with price
+        // console.log(allGames);
 
 
 } catch(error){
