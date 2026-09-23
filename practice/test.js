@@ -2,18 +2,183 @@ const {MongoClient} = require ("mongodb");
 const client = new MongoClient("mongodb://localhost:27017");
 async function conn() {
     try{
-        await client.connect();
+        await client.connect(); 
         console.log("Connection successful");
 
         const database = client.db("GameStore");
         console.log("Database created successfully");
         
-        const table = database.collection("Game");
+        const games = database.collection("Game");
         console.log("Collection created successfully");
 
+const result = await games.insertMany([
+    {
+        gameName: "Grand Theft Auto V",
+        developer: "Rockstar Games",
+        price: 1499,
+        genre: "Action",
+        platform: "PC",
+        stock: 15
+    },
+    {
+        gameName: "Red Dead Redemption 2",
+        developer: "Rockstar Games",
+        price: 1499,
+        genre: "Action",
+        platform: "PC",
+        stock: 10
+    },
+    {
+        gameName: "Cyberpunk 2077",
+        developer: "CD Projekt Red",
+        price: 1799,
+        genre: "RPG",
+        platform: "PC",
+        stock: 12
+    },
+    {
+        gameName: "The Witcher 3",
+        developer: "CD Projekt Red",
+        price: 599,
+        genre: "RPG",
+        platform: "PC",
+        stock: 25
+    },
+    {
+        gameName: "Elden Ring",
+        developer: "FromSoftware",
+        price: 2499,
+        genre: "RPG",
+        platform: "PC",
+        stock: 8
+    },
+    {
+        gameName: "Dark Souls III",
+        developer: "FromSoftware",
+        price: 1499,
+        genre: "RPG",
+        platform: "PC",
+        stock: 14
+    },
+    {
+        gameName: "God of War",
+        developer: "Santa Monica Studio",
+        price: 1999,
+        genre: "Action",
+        platform: "PC",
+        stock: 10
+    },
+    {
+        gameName: "Horizon Zero Dawn",
+        developer: "Guerrilla Games",
+        price: 999,
+        genre: "Action",
+        platform: "PC",
+        stock: 18
+    },
+    {
+        gameName: "Spider-Man Remastered",
+        developer: "Insomniac Games",
+        price: 1999,
+        genre: "Action",
+        platform: "PC",
+        stock: 7
+    },
+    {
+        gameName: "God of War Ragnarök",
+        developer: "Santa Monica Studio",
+        price: 2499,
+        genre: "Action",
+        platform: "PC",
+        stock: 9
+    },
+    {
+        gameName: "Forza Horizon 5",
+        developer: "Playground Games",
+        price: 999,
+        genre: "Racing",
+        platform: "PC",
+        stock: 20
+    },
+    {
+        gameName: "Need for Speed Heat",
+        developer: "Electronic Arts",
+        price: 999,
+        genre: "Racing",
+        platform: "PC",
+        stock: 16
+    },
+    {
+        gameName: "FIFA 24",
+        developer: "Electronic Arts",
+        price: 1799,
+        genre: "Sports",
+        platform: "PC",
+        stock: 11
+    },
+    {
+        gameName: "NBA 2K24",
+        developer: "2K Games",
+        price: 1799,
+        genre: "Sports",
+        platform: "PC",
+        stock: 13
+    },
+    {
+        gameName: "Minecraft",
+        developer: "Mojang Studios",
+        price: 1299,
+        genre: "Sandbox",
+        platform: "PC",
+        stock: 30
+    },
+    {
+        gameName: "Terraria",
+        developer: "Re-Logic",
+        price: 499,
+        genre: "Sandbox",
+        platform: "PC",
+        stock: 35
+    },
+    {
+        gameName: "Counter-Strike 2",
+        developer: "Valve",
+        price: 0,
+        genre: "FPS",
+        platform: "PC",
+        stock: 50
+    },
+    {
+        gameName: "Valorant",
+        developer: "Riot Games",
+        price: 0,
+        genre: "FPS",
+        platform: "PC",
+        stock: 45
+    },
+    {
+        gameName: "Apex Legends",
+        developer: "Electronic Arts",
+        price: 0,
+        genre: "FPS",
+        platform: "PC",
+        stock: 40
+    },
+    {
+        gameName: "Resident Evil 4",
+        developer: "Capcom",
+        price: 1499,
+        genre: "Horror",
+        platform: "PC",
+        stock: 12
+    }
+]);
+
+console.log("Games inserted successfully");
     } catch(error){
         console.log("Connection failed");
     } finally {
+        console.log("Connection clossing.......");
         client.close();
     }
 }
