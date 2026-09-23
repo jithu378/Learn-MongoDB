@@ -230,6 +230,15 @@ async function conn() {
         // const allGames = await games.find().sort({price : 1}).toArray(); // sort games in ascending order with price
         // console.log(allGames);
 
+        // const allGames = await games.find().sort({price : -1}).toArray(); // sort games in desending order with price
+        // console.log(allGames);
+        
+        // const allGames = await games.find().limit(5).toArray(); // only show first 5 records in the collection
+        // console.log(allGames);
+        
+        // const allGames = await games.find().skip(10).toArray(); // skip first 10 records and show the remaining
+        // console.log(allGames);
+
 
 } catch(error){
         console.log("Connection failed");
