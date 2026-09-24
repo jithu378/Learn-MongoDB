@@ -238,6 +238,9 @@ async function conn() {
         
         // const allGames = await games.find().skip(10).toArray(); // skip first 10 records and show the remaining
         // console.log(allGames);
+        
+        const allGames = await games.updateMany({price : 0},{set : {price : 1}});
+        console.log(allGames);
 
 
 } catch(error){
