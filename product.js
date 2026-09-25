@@ -100,16 +100,46 @@ async function conn(){
     // ]).toArray();
     // console.log(result);
 
+    // let result = await items.aggregate([
+    //     {
+    //         $group : {
+    //             _id : "$customer",
+    //             totalOrders : { $sum : 1},
+    //             totalSpend : { $sum : "$amount"},
+    //             averageAmount : {$avg : "$amount"},
+    //             minAmount : {$min : "$amount"},
+    //             maxAmount : {$max : "$amount"}
+    //         } 
+    //     }
+    // ]).toArray();
+    // console.log(result);
+
+    // let result = await items.aggregate([
+    //     {
+    //         $match : {
+    //             city : "NYC"
+    //         }
+    //     }, 
+    //     {
+    //         $group : {
+    //             _id : "$customer",
+    //             totalSpend : { $sum : "$amount"}
+    //         }
+    //     }
+    // ]).toArray();
+    // console.log(result);
+
     let result = await items.aggregate([
         {
             $group : {
                 _id : "$customer",
-                totalOrders : { $sum : 1},
-                totalSpend : { $sum : "$amount"},
-                averageAmount : {$avg : "$amount"},
-                minAmount : {$min : "$amount"},
-                maxAmount : {$max : "$amount"}
-            } 
+                totalSpend : { $sum : "$amount"}
+            }
+        },
+        {
+            $match : {
+                totalSpend : { $gt : 1000}
+            }
         }
     ]).toArray();
     console.log(result);
