@@ -10,7 +10,7 @@ async function conn(){
         const items = database.collection("Items");
         console.log("Collection created successfully");
 
-//         const result = await items.insertMany([
+        // const result = await items.insertMany([
 //     {
 //         productName: "Wireless Mouse",
 //         price: 599,
@@ -60,7 +60,13 @@ async function conn(){
 //         productName: "Phone Charger",
 //         price: 749,
 //         stock: 35
-//     }
+//     },
+//         { _id: 1, customer: "John", product: "Laptop", amount: 1200, city: "NYC" },
+// { _id: 2, customer: "Sarah", product: "Phone", amount: 800, city: "LA" },
+// { _id: 3, customer: "John", product: "Mouse", amount: 25, city: "NYC" },
+// { _id: 4, customer: "Mike", product: "Laptop", amount: 1200, city: "LA" },
+// { _id: 5, customer: "Sarah", product: "Keyboard", amount: 50, city: "LA" },
+// { _id: 6, customer: "John", product: "Monitor", amount: 300, city: "NYC" }
 // ]);
 // console.log("Products inserted successfully");
 
@@ -71,8 +77,19 @@ async function conn(){
 
     // updateMany
     // let update = await items.updateMany({},{$set:{stock : 100}}); // update stock of all products
-    let update = await items.updateMany({},{$set:{stock : 100}});
-    console.log(update);
+    // let update = await items.updateMany({},{$set:{stock : 100}});
+    // console.log(update);
+
+    // let agr = await items.aggregate([
+    //     {
+    //         $group: {
+    //             _id : "$customer",
+    //             totalOrders: { $sum : 1}
+    //         }
+    //     }
+    // ]).toArray();
+    // console.log(agr);
+
     } catch(error){
         console.log("connection failed");
     } finally {
