@@ -80,7 +80,7 @@ async function conn(){
     // let update = await items.updateMany({},{$set:{stock : 100}});
     // console.log(update);
 
-    // let agr = await items.aggregate([
+    // let result = await items.aggregate([
     //     {
     //         $group: {
     //             _id : "$customer",
@@ -88,7 +88,31 @@ async function conn(){
     //         }
     //     }
     // ]).toArray();
-    // console.log(agr);
+    // console.log(result);
+
+    // let result = await items.aggregate([
+    //     {
+    //         $group : {
+    //             _id : "$customer",
+    //             totalSpent : { $sum : "$amount"}
+    //         }
+    //     }
+    // ]).toArray();
+    // console.log(result);
+
+    let result = await items.aggregate([
+        {
+            $group : {
+                _id : "$customer",
+                totalOrders : { $sum : 1},
+                totalSpend : { $sum : "$amount"},
+                averageAmount : {$avg : "$amount"},
+                minAmount : {$min : "$amount"},
+                maxAmount : {$max : "$amount"}
+            } 
+        }
+    ]).toArray();
+    console.log(result);
 
     } catch(error){
         console.log("connection failed");
