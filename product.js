@@ -136,10 +136,16 @@ async function conn(){
                 totalSpend : { $sum : "$amount"}
             }
         },
+        // {
+        //     $match : {
+        //         totalSpend : { $gt : 1000}
+        //     }
+        // },
         {
-            $match : {
-                totalSpend : { $gt : 1000}
-            }
+            $sort : { totalSpend : -1}
+        },
+        {
+            $limit : 2
         }
     ]).toArray();
     console.log(result);
