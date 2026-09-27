@@ -144,7 +144,14 @@ async function conn(){
                                 console.log(`ID : ${data._id} | ${data.departmentName}`);
                             }
                             
-                            
+                            console.log();
+                            const departmentOption = Number (await askQuestion("Enter the ID of the department you want to visit : "));
+                            const doctorsList = await doctors.find({departmentId : departmentOption}).toArray();
+                            for(let data of doctorsList){
+                                console.log(`ID : ${data._id} | ${data.doctorName}`);
+                            }
+
+                            console.log()
                             break;
 
                         case "2" :
