@@ -1,26 +1,22 @@
 const {MongoClient} = require ("mongodb");
-const url = "mongodb://localhost:27017";
-const client = new MongoClient(url);
+const client = new MongoClient("mongodb://localhost:27017");
+
 async function conn(){
     try{
         await client.connect();
-        console.log("Connection successful");
+        console.log("Connection successfull");
         const database = client.db("Hospital");
         console.log("Database created successfully");
-        const department = database.collection("Department");
-        console.log("Collection created successfully");
-        const doctor = database.collection("Doctor");
-        console.log("Collection created successfully");
-        const patient = database.collection("Patient");
-        console.log("Collection created successfully");
+        const departments = database.collection("Departments");
+        const doctors = database.collection("Doctors");
+        const patients = database.collection("Patients");
         const appointments = database.collection("Appointments");
-        console.log("Collection created successfully");
 
-        
 
     } catch(error){
-        console.log("connection failed");
+        console.log("Connection failed");
     } finally {
+        console.log("Connection closing...")
         client.close();
     }
 }
