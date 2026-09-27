@@ -121,6 +121,7 @@ async function conn(){
                     patientAge : age,
                     patientPhone : phone
                 });
+
                 console.log(`Your ID is: ${id}. You need this id for further operations!!`);
                 console.log("Welcome");
                 console.log();
@@ -132,12 +133,17 @@ async function conn(){
                 let run = true;
                 while(run){
                     console.log();
-                    const option = await askQuestion("Please enter your choice : ");
+                    const option = Number( await askQuestion("Please enter your choice : "));
                     let getId;
                     switch (option) {
-                        case "1" :
-                            getId = await askQuestion("Enter your ID : ");
+                        case 1:
+                            getId = Number(await askQuestion("Enter your ID : "));
                             
+                            while(getId != id){
+                                getId = Number(await askQuestion("Enter your Correct ID : "));
+                            }
+                            
+                            console.log();
                             console.log("....Available departments....");
                             const departmentList = await departments.find().toArray();
                             for(let data of departmentList){
@@ -151,15 +157,14 @@ async function conn(){
                                 console.log(`ID : ${data._id} | ${data.doctorName}`);
                             }
 
-                            console.log();
                             break;
 
-                        case "2" :
+                        case 2 :
                             getId = await askQuestion("Enter your ID : ");
                             console.log(getId);
                             break;
 
-                        case "3" :
+                        case 3 :
                             run = false;
                             rl.close();
                             break;
