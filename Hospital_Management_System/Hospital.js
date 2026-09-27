@@ -7,7 +7,13 @@ async function conn(){
         console.log("Connection successful");
         const database = client.db("Hospital");
         console.log("Database created successfully");
-        const items = database.collection("");
+        const department = database.collection("Department");
+        console.log("Collection created successfully");
+        const doctor = database.collection("Doctor");
+        console.log("Collection created successfully");
+        const patient = database.collection("Patient");
+        console.log("Collection created successfully");
+        const appointments = database.collection("Appointments");
         console.log("Collection created successfully");
 
         
