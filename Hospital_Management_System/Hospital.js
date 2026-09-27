@@ -151,7 +151,7 @@ async function conn(){
                                 console.log(`ID : ${data._id} | ${data.doctorName}`);
                             }
 
-                            console.log()
+                            console.log();
                             break;
 
                         case "2" :
