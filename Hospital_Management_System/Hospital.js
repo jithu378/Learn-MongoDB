@@ -109,13 +109,20 @@ async function conn(){
                 let id;
                 if(getPatient.length == 0){
                     id = 100;
-                    console.log(id)
+                    console.log(id);
                 } else {
                     id = getPatient[0]._id + 1;
                     console.log(id);
                 }
+
+                const patientsData = await patients.insertOne({
+                    _id : id,
+                    patientName : name,
+                    patientAge : age,
+                    patientPhone : phone
+                });
                 
-                
+
             }
 
             rl.close();
