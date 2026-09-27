@@ -109,10 +109,8 @@ async function conn(){
                 let id;
                 if(getPatient.length == 0){
                     id = 101;
-                    console.log(id);
                 } else {
                     id = getPatient[0]._id + 1;
-                    console.log(id);
                 }
 
                 const patientsData = await patients.insertOne({
@@ -157,11 +155,38 @@ async function conn(){
                                 console.log(`ID : ${data._id} | ${data.doctorName}`);
                             }
 
+                            const doctorOption = Number (await askQuestion("Enter the ID of the doctor you want to visit : "));
+                            const getAppointment = await appointments.find().sort({_id : -1}).limit(1).toArray();
+
+                            let APid;
+                            if(getAppointment.length == 0){
+                                APid = 1;
+                            } else {
+                                APid = getAppointment[0]._id + 1;
+                            }
+
+                            const appointmentData = await appointments.insertOne({
+                                _id : APid,
+                                patientId : getId,
+                                appointmentDepartment : departmentOption,
+                                appointmentDoctor : doctorOption,
+                                appointmentBooking : new Date()
+                            })
+                            console.log("Appointment booked");
                             break;
 
                         case 2 :
-                            getId = await askQuestion("Enter your ID : ");
-                            console.log(getId);
+                            getId = Number(await askQuestion("Enter your ID : "));
+                            
+                            while(getId != id){
+                                getId = Number(await askQuestion("Enter your Correct ID : "));
+                            }
+
+                            const appointmentList = await appointments.find({patientId: getId}).toArray();
+                            for (let data of appointmentList) {
+                                console.log(`Appointment ID : ${data._id} | Department : ${data.appointmentDepartment} | Doctor: ${data.appointmentDoctor} | Booking : ${data.appointmentBooking}`);
+                            }
+
                             break;
 
                         case 3 :
