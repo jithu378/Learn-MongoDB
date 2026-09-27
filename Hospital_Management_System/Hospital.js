@@ -12,6 +12,30 @@ async function conn(){
         const patients = database.collection("Patients");
         const appointments = database.collection("Appointments");
 
+        const data = await departments.insertMany([
+            {
+                departmentId: 1,
+                departmentName: "Cardiology"
+            },
+            {
+                departmentId: 2,
+                departmentName: "Neurology"
+            },
+            {
+                departmentId: 3,
+                departmentName: "Orthopedics"
+            },
+            {
+                departmentId: 4,
+                departmentName: "Pediatrics"
+            },
+            {
+                departmentId: 5,
+                departmentName: "Dermatology"
+            }
+        ]);
+        console.log("Department data inserted successfully");
+
 
     } catch(error){
         console.log("Connection failed");
