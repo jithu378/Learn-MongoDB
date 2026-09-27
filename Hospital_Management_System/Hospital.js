@@ -104,6 +104,18 @@ async function conn(){
                 const name = await askQuestion("Enter your name : ");
                 const age = await askQuestion("Enter your age : ");
                 const phone = await askQuestion("Enter your phone number : ");
+
+                const getPatient = await patients.find().sort({_id : -1}).limit(1).toArray();
+                let id;
+                if(getPatient.length == 0){
+                    id = 100;
+                    console.log(id)
+                } else {
+                    id = getPatient[0]._id + 1;
+                    console.log(id);
+                }
+                
+                
             }
 
             rl.close();
