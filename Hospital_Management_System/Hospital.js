@@ -131,12 +131,20 @@ async function conn(){
 
                 let run = true;
                 while(run){
+                    console.log();
                     const option = await askQuestion("Please enter your choice : ");
                     let getId;
                     switch (option) {
                         case "1" :
                             getId = await askQuestion("Enter your ID : ");
-                            console.log(getId);
+                            
+                            console.log("....Available departments....");
+                            const departmentList = await departments.find().toArray();
+                            for(let data of departmentList){
+                                console.log(`ID : ${data._id} | ${data.departmentName}`);
+                            }
+                            
+                            
                             break;
 
                         case "2" :
