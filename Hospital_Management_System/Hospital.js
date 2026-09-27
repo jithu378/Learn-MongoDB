@@ -1,5 +1,14 @@
+const { resolve } = require("dns");
 const {MongoClient} = require ("mongodb");
 const client = new MongoClient("mongodb://localhost:27017");
+
+const readline = require ("readline");
+const rl = readline.createInterface({
+    input : process.stdin,
+    output : process.stdout
+});
+
+
 
 async function conn(){
     try{
@@ -79,6 +88,28 @@ async function conn(){
         //     }
         // ]);
         // console.log("Doctor data inserted successfully");
+
+        function askQuestion(query){
+            return new Promise((resolve) => {
+                rl.question(query, (answer) => {
+                    resolve(answer);
+                });
+            });
+        }
+
+        async function acceptData(){
+            const existingUser = await askQuestion("Are you a new user or not (y/n) : ");
+            
+            if(existingUser.toLowerCase() == "y"){
+                const name = await askQuestion("Enter your name : ");
+                const age = await askQuestion("Enter your age : ");
+                const phone = await askQuestion("Enter your phone number : ");
+            }
+
+            rl.close();
+
+        }
+        await acceptData();
 
     } catch(error){
         console.log("Connection failed");
