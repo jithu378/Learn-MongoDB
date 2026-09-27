@@ -98,7 +98,7 @@ async function conn(){
         }
 
         async function acceptData(){
-            const existingUser = await askQuestion("Are you a new user or not (y/n) : ");
+            const existingUser = await askQuestion("Are you a new user or not (Y/N) : ");
             
             if(existingUser.toLowerCase() == "y"){
                 const name = await askQuestion("Enter your name : ");
@@ -108,7 +108,7 @@ async function conn(){
                 const getPatient = await patients.find().sort({_id : -1}).limit(1).toArray();
                 let id;
                 if(getPatient.length == 0){
-                    id = 100;
+                    id = 101;
                     console.log(id);
                 } else {
                     id = getPatient[0]._id + 1;
@@ -121,7 +121,40 @@ async function conn(){
                     patientAge : age,
                     patientPhone : phone
                 });
-                
+                console.log(`Your ID is: ${id}. You need this id for further operations!!`);
+                console.log("Welcome");
+                console.log();
+
+                console.log("1. Book your Appointments.");
+                console.log("2. View your Appointments.");
+                console.log("3. Exit.");
+
+                let run = true;
+                while(run){
+                    const option = await askQuestion("Please enter your choice : ");
+                    let getId;
+                    switch (option) {
+                        case "1" :
+                            getId = await askQuestion("Enter your ID : ");
+                            console.log(getId);
+                            break;
+
+                        case "2" :
+                            getId = await askQuestion("Enter your ID : ");
+                            console.log(getId);
+                            break;
+
+                        case "3" :
+                            run = false;
+                            rl.close();
+                            break;
+
+                        default : 
+                            console.log("Enter a valid choice (1, 2 or 3)");
+                            break;
+                    }
+                    
+                }
 
             }
 
