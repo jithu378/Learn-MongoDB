@@ -116,6 +116,20 @@ async function conn(){
             }
         }
 
+        //Existing patient verfification function to avaoid repeatation
+        async function verifyExistingPatient(){
+            while(true){
+                const existingId = Number(await askQuestion("Enter your ID : "));
+                const checkPatient = await patients.findOne({_id : existingId});
+
+                if(checkPatient){
+                    return existingId;
+                }
+
+                console.log("Invalid ID. Enter your correct ID!");
+            }
+        }
+
         async function acceptData(){
             const existingUser = await askQuestion("Are you a new user or not (Y/N) : ");
             
@@ -246,15 +260,8 @@ async function conn(){
                 }
 
             } else if(existingUser.toLowerCase() == "n") {
-                const existingId = Number( await askQuestion("Enter your ID : "));
-                const checkPatient = await patients.findOne({_id : existingId});
-                while(true){
-                    if(checkPatient){
-                        break;
-                    } else {
-                        const checkPatient = await patients.findOne({_id : existingId});
-                    }
-                }
+                const existingId = await verifyExistingPatient();
+                
             }
 
             rl.close();
