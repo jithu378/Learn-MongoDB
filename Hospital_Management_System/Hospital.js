@@ -101,9 +101,37 @@ async function conn(){
             const existingUser = await askQuestion("Are you a new user or not (Y/N) : ");
             
             if(existingUser.toLowerCase() == "y"){
-                const name = await askQuestion("Enter your name : ");
-                const age = await askQuestion("Enter your age : ");
-                const phone = await askQuestion("Enter your phone number : ");
+                
+                // name validation
+                let name;
+                while(true){
+                    name = await askQuestion("Enter your name : ");
+                    if (/^[A-Za-z ]+$/.test(name) && name.trim() !== "") {
+                        break;
+                    }
+                    console.log("Enter a valid name!");
+                }
+
+                //age validation
+                let age;
+                while(true){
+                    age = Number(await askQuestion("Enter your age : "));
+                    if(age > 0 && age <= 200){
+                        break;
+                    } 
+                    console.log("Enter a valid age!");
+                }
+
+                // phone validation
+                let phone;
+                while(true){
+                    phone = await askQuestion("Enter your phone number : ");
+                    if(phone.length == 10 && !isNaN(phone)){
+                        break;
+                    } 
+                    console.log("Enter a 10-digit Phone number!");
+                }
+
 
                 const getPatient = await patients.find().sort({_id : -1}).limit(1).toArray();
                 let id;
@@ -113,6 +141,7 @@ async function conn(){
                     id = getPatient[0]._id + 1;
                 }
 
+                //insert patient data dynamically
                 const patientsData = await patients.insertOne({
                     _id : id,
                     patientName : name,
@@ -120,6 +149,7 @@ async function conn(){
                     patientPhone : phone
                 });
 
+                //show
                 console.log(`Your ID is: ${id}. You need this id for further operations!!`);
                 console.log("Welcome");
                 console.log();
@@ -171,7 +201,7 @@ async function conn(){
                                 appointmentDepartment : departmentOption,
                                 appointmentDoctor : doctorOption,
                                 appointmentBooking : new Date()
-                            })
+                            });
                             console.log("Appointment booked");
                             break;
 
@@ -204,7 +234,13 @@ async function conn(){
             } else if(existingUser.toLowerCase() == "n") {
                 const existingId = Number( await askQuestion("Enter your ID : "));
                 const checkPatient = await patients.findOne({_id : existingId});
-                
+                while(true){
+                    if(checkPatient){
+                        break;
+                    } else {
+                        const checkPatient = await patients.findOne({_id : existingId});
+                    }
+                }
             }
 
             rl.close();
