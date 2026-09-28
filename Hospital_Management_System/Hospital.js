@@ -14,8 +14,12 @@ async function conn(){
     try{
         await client.connect();
         console.log("Connection successfull");
+
+        //database created
         const database = client.db("Hospital");
         console.log("Database created successfully");
+
+        // collections created
         const departments = database.collection("Departments");
         const doctors = database.collection("Doctors");
         const patients = database.collection("Patients");
@@ -97,6 +101,21 @@ async function conn(){
             });
         }
 
+        //ID verfification function to avaoid repeatation
+        async function verifyPatientId(id){
+            let getId;
+
+            while(true){
+                getId = Number(await askQuestion("Enter your ID : "));
+
+                if(getId == id){
+                    return getId;
+                }
+
+                console.log("Enter your Correct ID!");
+            }
+        }
+
         async function acceptData(){
             const existingUser = await askQuestion("Are you a new user or not (Y/N) : ");
             
@@ -132,8 +151,10 @@ async function conn(){
                     console.log("Enter a 10-digit Phone number!");
                 }
 
-
+                // fetch last patient ID using find
                 const getPatient = await patients.find().sort({_id : -1}).limit(1).toArray();
+
+                //_id auto generate
                 let id;
                 if(getPatient.length == 0){
                     id = 101;
@@ -149,11 +170,12 @@ async function conn(){
                     patientPhone : phone
                 });
 
-                //show
+                //show ID and welcome message
                 console.log(`Your ID is: ${id}. You need this id for further operations!!`);
                 console.log("Welcome");
                 console.log();
 
+                // show options
                 console.log("1. Book your Appointments.");
                 console.log("2. View your Appointments.");
                 console.log("3. Exit.");
@@ -165,11 +187,7 @@ async function conn(){
                     let getId;
                     switch (option) {
                         case 1:
-                            getId = Number(await askQuestion("Enter your ID : "));
-                            
-                            while(getId != id){
-                                getId = Number(await askQuestion("Enter your Correct ID : "));
-                            }
+                            getId = await verifyPatientId(id);
                             
                             console.log();
                             console.log("....Available departments....");
@@ -206,11 +224,7 @@ async function conn(){
                             break;
 
                         case 2 :
-                            getId = Number(await askQuestion("Enter your ID : "));
-                            
-                            while(getId != id){
-                                getId = Number(await askQuestion("Enter your Correct ID : "));
-                            }
+                            getId = await verifyPatientId(id);
 
                             const appointmentList = await appointments.find({patientId: getId}).toArray();
                             for (let data of appointmentList) {
