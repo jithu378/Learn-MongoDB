@@ -201,6 +201,10 @@ async function conn(){
                     
                 }
 
+            } else if(existingUser.toLowerCase() == "n") {
+                const existingId = Number( await askQuestion("Enter your ID : "));
+                const checkPatient = await patients.findOne({_id : existingId});
+                
             }
 
             rl.close();
