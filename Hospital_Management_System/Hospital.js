@@ -130,6 +130,7 @@ async function conn(){
             }
         }
 
+        // function to show options
         function showOptions(){
             console.log("1. Book your Appointments.");
             console.log("2. View your Appointments.");
