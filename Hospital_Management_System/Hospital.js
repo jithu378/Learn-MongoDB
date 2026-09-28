@@ -13,7 +13,7 @@ const rl = readline.createInterface({
 async function conn(){
     try{
         await client.connect();
-        console.log("Connection successfull");
+        console.log("App starting");
 
         //database created
         const database = client.db("Hospital");
@@ -137,6 +137,72 @@ async function conn(){
             console.log("3. Exit.");
         }
 
+        async function patientMenu(id){
+            showOptions();
+            let run = true;
+                while(run){
+                    console.log();
+                    const option = Number( await askQuestion("Please enter your choice : "));
+                    let getId;
+                    switch (option) {
+                        case 1:
+                            getId = await verifyPatientId(id);
+                            
+                            console.log();
+                            console.log("....Available departments....");
+                            const departmentList = await departments.find().toArray();
+                            for(let data of departmentList){
+                                console.log(`ID : ${data._id} | ${data.departmentName}`);
+                            }
+                            
+                            console.log();
+                            const departmentOption = Number (await askQuestion("Enter the ID of the department you want to visit : "));
+                            const doctorsList = await doctors.find({departmentId : departmentOption}).toArray();
+                            for(let data of doctorsList){
+                                console.log(`ID : ${data._id} | ${data.doctorName}`);
+                            }
+
+                            const doctorOption = Number (await askQuestion("Enter the ID of the doctor you want to visit : "));
+                            const getAppointment = await appointments.find().sort({_id : -1}).limit(1).toArray();
+
+                            let APid;
+                            if(getAppointment.length == 0){
+                                APid = 1;
+                            } else {
+                                APid = getAppointment[0]._id + 1;
+                            }
+
+                            const appointmentData = await appointments.insertOne({
+                                _id : APid,
+                                patientId : getId,
+                                appointmentDepartment : departmentOption,
+                                appointmentDoctor : doctorOption,
+                                appointmentBooking : new Date()
+                            });
+                            console.log("Appointment booked");
+                            break;
+
+                        case 2 :
+                            getId = await verifyPatientId(id);
+
+                            const appointmentList = await appointments.find({patientId: getId}).toArray();
+                            for (let data of appointmentList) {
+                                console.log(`Appointment ID : ${data._id} | Department : ${data.appointmentDepartment} | Doctor: ${data.appointmentDoctor} | Booking : ${data.appointmentBooking}`);
+                            }
+
+                            break;
+
+                        case 3 :
+                            run = false;
+                            break;
+
+                        default : 
+                            console.log("Enter a valid choice (1, 2 or 3)");
+                            break;
+                    }
+                }
+        }
+
         async function acceptData(){
             const existingUser = await askQuestion("Are you a new user or not (Y/N) : ");
             
@@ -196,77 +262,12 @@ async function conn(){
                 console.log("Welcome");
                 console.log();
 
-                // show options
-                showOptions();
-
-                let run = true;
-                while(run){
-                    console.log();
-                    const option = Number( await askQuestion("Please enter your choice : "));
-                    let getId;
-                    switch (option) {
-                        case 1:
-                            getId = await verifyPatientId(id);
-                            
-                            console.log();
-                            console.log("....Available departments....");
-                            const departmentList = await departments.find().toArray();
-                            for(let data of departmentList){
-                                console.log(`ID : ${data._id} | ${data.departmentName}`);
-                            }
-                            
-                            console.log();
-                            const departmentOption = Number (await askQuestion("Enter the ID of the department you want to visit : "));
-                            const doctorsList = await doctors.find({departmentId : departmentOption}).toArray();
-                            for(let data of doctorsList){
-                                console.log(`ID : ${data._id} | ${data.doctorName}`);
-                            }
-
-                            const doctorOption = Number (await askQuestion("Enter the ID of the doctor you want to visit : "));
-                            const getAppointment = await appointments.find().sort({_id : -1}).limit(1).toArray();
-
-                            let APid;
-                            if(getAppointment.length == 0){
-                                APid = 1;
-                            } else {
-                                APid = getAppointment[0]._id + 1;
-                            }
-
-                            const appointmentData = await appointments.insertOne({
-                                _id : APid,
-                                patientId : getId,
-                                appointmentDepartment : departmentOption,
-                                appointmentDoctor : doctorOption,
-                                appointmentBooking : new Date()
-                            });
-                            console.log("Appointment booked");
-                            break;
-
-                        case 2 :
-                            getId = await verifyPatientId(id);
-
-                            const appointmentList = await appointments.find({patientId: getId}).toArray();
-                            for (let data of appointmentList) {
-                                console.log(`Appointment ID : ${data._id} | Department : ${data.appointmentDepartment} | Doctor: ${data.appointmentDoctor} | Booking : ${data.appointmentBooking}`);
-                            }
-
-                            break;
-
-                        case 3 :
-                            run = false;
-                            rl.close();
-                            break;
-
-                        default : 
-                            console.log("Enter a valid choice (1, 2 or 3)");
-                            break;
-                    }
-                    
-                }
+                await patientMenu(id);
 
             } else if(existingUser.toLowerCase() == "n") {
                 const existingId = await verifyExistingPatient();
                 
+                await patientMenu(existingId);
             }
 
             rl.close();
@@ -277,7 +278,7 @@ async function conn(){
     } catch(error){
         console.log("Connection failed");
     } finally {
-        console.log("Connection closing...")
+        console.log("App closing...")
         client.close();
     }
 }
