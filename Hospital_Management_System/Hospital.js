@@ -1,23 +1,23 @@
 const { resolve } = require("dns");
 const { MongoClient } = require("mongodb");
 
-// MongoDB connection
+// connect to MongoDB
 const client = new MongoClient("mongodb://localhost:27017");
 
-// Readline setup keeps prompts interactive while database work is running.
+// set up readline for user input
 const readline = require("readline");
 const rl = readline.createInterface({
     input: process.stdin,
     output: process.stdout
 });
 
-// Connect once so all patient and appointment operations share this client.
+// start the app
 async function conn() {
     try {
         await client.connect();
         console.log("App starting");
 
-        // Database and collections
+        // get the database and collections
         const database = client.db("Hospital");
         console.log("Database created successfully");
 
@@ -26,7 +26,7 @@ async function conn() {
         const patients = database.collection("Patients");
         const appointments = database.collection("Appointments");
 
-        // Optional sample data can be inserted here when setting up the database.
+        // sample data for departments and doctors
         // const departmentsData = await departments.insertMany([
         //     {
         //         _id: 1,
@@ -95,7 +95,7 @@ async function conn() {
         // ]);
         // console.log("Doctor data inserted successfully");
 
-        // Helper functions
+        // helper functions
         function askQuestion(query) {
             return new Promise((resolve) => {
                 rl.question(query, (answer) => {
@@ -104,7 +104,7 @@ async function conn() {
             });
         }
 
-        // Patient ID verification ensures actions use the signed-in patient's ID.
+        // check patient ID
         async function verifyPatientId(id) {
             let getId;
 
@@ -119,7 +119,7 @@ async function conn() {
             }
         }
 
-        // Existing patient verification prevents appointments for unknown IDs.
+        // check if the patient already exists
         async function verifyExistingPatient() {
             while (true) {
                 const existingId = Number(await askQuestion("Enter your ID : "));
@@ -133,13 +133,14 @@ async function conn() {
             }
         }
 
+        // show menu options
         function showOptions() {
             console.log("1. Book your Appointments.");
             console.log("2. View your Appointments.");
             console.log("3. Exit.");
         }
 
-        // Patient menu
+        // show patient menu
         async function patientMenu(id) {
             showOptions();
             let run = true;
@@ -150,7 +151,7 @@ async function conn() {
 
                 switch (option) {
                     case 1:
-                        // Appointment booking uses the selected department and doctor.
+                        // book appointment
                         getId = await verifyPatientId(id);
 
                         console.log();
@@ -188,7 +189,7 @@ async function conn() {
                         break;
 
                     case 2:
-                        // Appointment viewing shows records linked to this patient.
+                        // view appointments
                         getId = await verifyPatientId(id);
 
                         const appointmentList = await appointments.find({ patientId: getId }).toArray();
@@ -213,7 +214,7 @@ async function conn() {
             const existingUser = await askQuestion("Are you a new user or not (Y/N) : ");
 
             if (existingUser.toLowerCase() == "y") {
-                // New user validation keeps invalid details out of the patient record.
+                // check new user details
                 let name;
                 while (true) {
                     name = await askQuestion("Enter your name : ");
@@ -241,18 +242,17 @@ async function conn() {
                     console.log("Enter a 10-digit Phone number!");
                 }
 
-                // Patient ID generation continues from the largest existing ID.
-                const getPatient = await patients.find().sort({_id : -1}).limit(1).toArray();
+                // generate patient ID
+                const getPatient = await patients.find().sort({ _id: -1 }).limit(1).toArray();
 
                 let id;
                 if (getPatient.length == 0) {
                     id = 101;
-                }
-                else {
+                } else {
                     id = getPatient[0]._id + 1;
                 }
 
-                // Patient insertion stores the validated details with the generated ID.
+                // insert patient data
                 const patientsData = await patients.insertOne({
                     _id: id,
                     patientName: name,
@@ -277,10 +277,9 @@ async function conn() {
         await acceptData();
     } catch (error) {
         console.log("Connection failed");
-    }
-    finally {
-        // Program exit / cleanup closes both interactive input and the database client.
-        console.log("App closing...")
+    } finally {
+        // close the connection
+        console.log("App closing...");
         client.close();
     }
 }
