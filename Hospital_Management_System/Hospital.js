@@ -95,7 +95,7 @@ async function conn() {
         // ]);
         // console.log("Doctor data inserted successfully");
 
-        // helper functions
+        // take input from the user
         function askQuestion(query) {
             return new Promise((resolve) => {
                 rl.question(query, (answer) => {
@@ -104,7 +104,7 @@ async function conn() {
             });
         }
 
-        // check patient ID
+        // check the entered ID with the current patient's ID
         async function verifyPatientId(id) {
             let getId;
 
@@ -119,7 +119,7 @@ async function conn() {
             }
         }
 
-        // check if the patient already exists
+        // check if the entered patient ID is in the database
         async function verifyExistingPatient() {
             while (true) {
                 const existingId = Number(await askQuestion("Enter your ID : "));
@@ -133,7 +133,7 @@ async function conn() {
             }
         }
 
-        // show menu options
+        // display the options for the patient
         function showOptions() {
             console.log("1. Book your Appointments.");
             console.log("2. View your Appointments.");
@@ -156,21 +156,29 @@ async function conn() {
 
                         console.log();
                         console.log("....Available departments....");
+
+                        // get all departments from database
                         const departmentList = await departments.find().toArray();
+                        // display all available departments
                         for (let data of departmentList) {
                             console.log(`ID : ${data._id} | ${data.departmentName}`);
                         }
 
                         console.log();
                         const departmentOption = Number(await askQuestion("Enter the ID of the department you want to visit : "));
+
+                        // find doctors with the selected department
                         const doctorsList = await doctors.find({ departmentId: departmentOption }).toArray();
+                        // display the doctors
                         for (let data of doctorsList) {
                             console.log(`ID : ${data._id} | ${data.doctorName}`);
                         }
 
                         const doctorOption = Number(await askQuestion("Enter the ID of the doctor you want to visit : "));
+                        // get the last appointment ID
                         const getAppointment = await appointments.find().sort({ _id: -1 }).limit(1).toArray();
 
+                        // Appointment _id auto generated
                         let APid;
                         if (getAppointment.length == 0) {
                             APid = 1;
@@ -178,6 +186,7 @@ async function conn() {
                             APid = getAppointment[0]._id + 1;
                         }
 
+                        // insert appointment data
                         const appointmentData = await appointments.insertOne({
                             _id: APid,
                             patientId: getId,
@@ -192,14 +201,16 @@ async function conn() {
                         // view appointments
                         getId = await verifyPatientId(id);
 
+                        // find all appointments belonging to the patient
                         const appointmentList = await appointments.find({ patientId: getId }).toArray();
+                        //display all appointments
                         for (let data of appointmentList) {
                             console.log(`Appointment ID : ${data._id} | Department : ${data.appointmentDepartment} | Doctor: ${data.appointmentDoctor} | Booking : ${data.appointmentBooking}`);
                         }
-
                         break;
 
                     case 3:
+                        // exit the menu
                         run = false;
                         break;
 
@@ -215,6 +226,7 @@ async function conn() {
 
             if (existingUser.toLowerCase() == "y") {
                 // check new user details
+                //check name validation
                 let name;
                 while (true) {
                     name = await askQuestion("Enter your name : ");
@@ -224,6 +236,7 @@ async function conn() {
                     console.log("Enter a valid name!");
                 }
 
+                //check age validation
                 let age;
                 while (true) {
                     age = Number(await askQuestion("Enter your age : "));
@@ -233,6 +246,7 @@ async function conn() {
                     console.log("Enter a valid age!");
                 }
 
+                // check phone validation
                 let phone;
                 while (true) {
                     phone = await askQuestion("Enter your phone number : ");
@@ -242,7 +256,7 @@ async function conn() {
                     console.log("Enter a 10-digit Phone number!");
                 }
 
-                // generate patient ID
+                // get the last patient ID from the database
                 const getPatient = await patients.find().sort({ _id: -1 }).limit(1).toArray();
 
                 let id;
@@ -266,8 +280,10 @@ async function conn() {
 
                 await patientMenu(id);
             } else if (existingUser.toLowerCase() == "n") {
+                //check the existing persion ID
                 const existingId = await verifyExistingPatient();
 
+                //show patient option menu
                 await patientMenu(existingId);
             }
 
