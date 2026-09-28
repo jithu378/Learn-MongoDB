@@ -130,6 +130,12 @@ async function conn(){
             }
         }
 
+        function showOptions(){
+            console.log("1. Book your Appointments.");
+            console.log("2. View your Appointments.");
+            console.log("3. Exit.");
+        }
+
         async function acceptData(){
             const existingUser = await askQuestion("Are you a new user or not (Y/N) : ");
             
@@ -190,9 +196,7 @@ async function conn(){
                 console.log();
 
                 // show options
-                console.log("1. Book your Appointments.");
-                console.log("2. View your Appointments.");
-                console.log("3. Exit.");
+                showOptions();
 
                 let run = true;
                 while(run){
