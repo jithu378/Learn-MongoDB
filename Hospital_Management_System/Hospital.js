@@ -168,13 +168,24 @@ async function conn() {
                         const departmentOption = Number(await askQuestion("Enter the ID of the department you want to visit : "));
 
                         // find doctors with the selected department
-                        const doctorsList = await doctors.find({ departmentId: departmentOption }).toArray();
+                        const doctorsList = await doctors.find({ departmentId : departmentOption }).toArray();
                         // display the doctors
                         for (let data of doctorsList) {
                             console.log(`ID : ${data._id} | ${data.doctorName}`);
                         }
 
                         const doctorOption = Number(await askQuestion("Enter the ID of the doctor you want to visit : "));
+
+                        // get department details
+                        const departmentData = await departments.findOne({
+                            _id: departmentOption
+                        });
+                    
+                        // get doctor details
+                        const doctorData = await doctors.findOne({
+                            _id: doctorOption
+                        });
+
                         // get the last appointment ID
                         const getAppointment = await appointments.find().sort({ _id: -1 }).limit(1).toArray();
 
@@ -190,8 +201,8 @@ async function conn() {
                         const appointmentData = await appointments.insertOne({
                             _id: APid,
                             patientId: getId,
-                            appointmentDepartment: departmentOption,
-                            appointmentDoctor: doctorOption,
+                            appointmentDepartment: departmentData.departmentName,
+                            appointmentDoctor: doctorData.doctorName,
                             appointmentBooking: new Date()
                         });
                         console.log("Appointment booked");
