@@ -135,16 +135,16 @@ async function conn() {
 
         // display the options for the patient
         function showOptions() {
-            console.log("1. Book your Appointments.");
+            console.log("\n1. Book your Appointments.");
             console.log("2. View your Appointments.");
             console.log("3. Exit.");
         }
 
         // show patient menu
         async function patientMenu(id) {
-            showOptions();
             let run = true;
             while (run) {
+                showOptions();
                 console.log();
                 const option = Number(await askQuestion("Please enter your choice : "));
                 let getId;
@@ -155,7 +155,7 @@ async function conn() {
                         getId = await verifyPatientId(id);
 
                         console.log();
-                        console.log("....Available departments....");
+                        console.log("....Available departments....\n");
 
                         // get all departments from database
                         const departmentList = await departments.find().toArray();
@@ -170,9 +170,11 @@ async function conn() {
                         // find doctors with the selected department
                         const doctorsList = await doctors.find({ departmentId : departmentOption }).toArray();
                         // display the doctors
+                        console.log();
                         for (let data of doctorsList) {
                             console.log(`ID : ${data._id} | ${data.doctorName}`);
                         }
+                        console.log();
 
                         const doctorOption = Number(await askQuestion("Enter the ID of the doctor you want to visit : "));
 
@@ -192,9 +194,9 @@ async function conn() {
                         // Appointment _id auto generated
                         let APid;
                         if (getAppointment.length == 0) {
-                            APid = 1;
+                            APid = "AP101";
                         } else {
-                            APid = getAppointment[0]._id + 1;
+                            APid = "AP" + (Number(getAppointment[0]._id.substring(2)) + 1);
                         }
 
                         // insert appointment data
@@ -214,10 +216,17 @@ async function conn() {
 
                         // find all appointments belonging to the patient
                         const appointmentList = await appointments.find({ patientId: getId }).toArray();
-                        //display all appointments
-                        for (let data of appointmentList) {
-                            console.log(`Appointment ID : ${data._id} | Department : ${data.appointmentDepartment} | Doctor: ${data.appointmentDoctor} | Booking : ${data.appointmentBooking}`);
+                        if(appointmentList.length == 0){
+                            console.log();
+                            console.log("No appointemnt booked");
+                        } else {
+                            console.log();
+                            //display all appointments
+                            for (let data of appointmentList) {
+                                console.log(`Appointment ID : ${data._id} | Department : ${data.appointmentDepartment} | Doctor: ${data.appointmentDoctor} | Booking : ${data.appointmentBooking}`);
+                            }
                         }
+
                         break;
 
                     case 3:
