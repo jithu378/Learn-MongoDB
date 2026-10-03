@@ -19,7 +19,7 @@ async function conn() {
 
         // get the database and collections
         const database = client.db("Hospital");
-        console.log("Database created successfully");
+        // console.log("Database created successfully");
 
         const departments = database.collection("Departments");
         const doctors = database.collection("Doctors");
@@ -230,7 +230,7 @@ async function conn() {
                         break;
 
                     case 3:
-                        // exit the menu
+                        // exit the menu if option 3 is selected
                         run = false;
                         break;
 
@@ -244,6 +244,8 @@ async function conn() {
         async function acceptData() {
             const existingUser = await askQuestion("Are you a new user or not (Y/N) : ");
 
+
+            
             if (existingUser.toLowerCase() == "y") {
                 // check new user details
                 //check name validation
@@ -305,6 +307,8 @@ async function conn() {
 
                 //show patient option menu
                 await patientMenu(existingId);
+            } else {
+                console.log("Enter valid option (Y/N) !");
             }
 
             rl.close();
