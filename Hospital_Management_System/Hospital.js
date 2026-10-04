@@ -167,6 +167,13 @@ async function conn() {
                         console.log();
                         const departmentOption = Number(await askQuestion("Enter the ID of the department you want to visit : "));
 
+                        const departmentData = await departments.findOne({_id: departmentOption});
+                    
+                    if (!departmentData) {
+                        console.log("Invalid department ID!");
+                        break;
+                    }
+                    
                         // find doctors with the selected department
                         const doctorsList = await doctors.find({ departmentId : departmentOption }).toArray();
                         // display the doctors
@@ -177,17 +184,15 @@ async function conn() {
                         console.log();
 
                         const doctorOption = Number(await askQuestion("Enter the ID of the doctor you want to visit : "));
-
-                        // get department details
-                        const departmentData = await departments.findOne({
-                            _id: departmentOption
-                        });
                     
                         // get doctor details
-                        const doctorData = await doctors.findOne({
-                            _id: doctorOption
-                        });
-
+                        const doctorData = await doctors.findOne({_id: doctorOption, departmentId: departmentOption});
+                    
+                    if (!doctorData) {
+                        console.log("Invalid doctor ID!");
+                        break;
+                    }
+                    
                         // get the last appointment ID
                         const getAppointment = await appointments.find().sort({ _id: -1 }).limit(1).toArray();
 
