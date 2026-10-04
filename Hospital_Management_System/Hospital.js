@@ -143,6 +143,7 @@ async function conn() {
         // show patient menu
         async function patientMenu(id) {
             let run = true;
+
             while (run) {
                 showOptions();
                 console.log();
@@ -159,30 +160,32 @@ async function conn() {
 
                         // get all departments from database
                         const departmentList = await departments.find().toArray();
+
                         // display all available departments
                         for (let data of departmentList) {
                             console.log(`ID : ${data._id} | ${data.departmentName}`);
                         }
 
                         console.log();
-                        
+
                         let departmentData;
                         while (true) {
                             const departmentOption = Number(await askQuestion("Enter the ID of the department you want to visit : "));
-                            
+
                             departmentData = await departments.findOne({
                                 _id: departmentOption
                             });
-                            
+
                             if (departmentData) {
                                 break;
                             }
-                            
+
                             console.log("Invalid department ID!");
                         }
-                    
+
                         // find doctors with the selected department
-                        const doctorsList = await doctors.find({ departmentId : departmentData._id }).toArray();
+                        const doctorsList = await doctors.find({ departmentId: departmentData._id }).toArray();
+
                         // display the doctors
                         console.log();
                         for (let data of doctorsList) {
@@ -190,23 +193,22 @@ async function conn() {
                         }
                         console.log();
 
-                        
                         let doctorData;
                         while (true) {
                             const doctorOption = Number(await askQuestion("Enter the ID of the doctor you want to visit : "));
-                            
+
                             doctorData = await doctors.findOne({
                                 _id: doctorOption,
                                 departmentId: departmentData._id
                             });
-                            
+
                             if (doctorData) {
                                 break;
                             }
-                            
+
                             console.log("Invalid doctor ID!");
                         }
-                    
+
                         // get the last appointment ID
                         const getAppointment = await appointments.find().sort({ _id: -1 }).limit(1).toArray();
 
@@ -235,12 +237,13 @@ async function conn() {
 
                         // find all appointments belonging to the patient
                         const appointmentList = await appointments.find({ patientId: getId }).toArray();
-                        if(appointmentList.length == 0){
+                        if (appointmentList.length == 0) {
                             console.log();
                             console.log("No appointemnt booked");
                         } else {
                             console.log();
-                            //display all appointments
+
+                            // display all appointments
                             for (let data of appointmentList) {
                                 console.log(`Appointment ID : ${data._id} | Department : ${data.appointmentDepartment} | Doctor: ${data.appointmentDoctor} | Booking : ${data.appointmentBooking}`);
                             }
@@ -263,11 +266,9 @@ async function conn() {
         async function acceptData() {
             const existingUser = await askQuestion("Are you a new user or not (Y/N) : ");
 
-
-            
             if (existingUser.toLowerCase() == "y") {
                 // check new user details
-                //check name validation
+                // check name validation
                 let name;
                 while (true) {
                     name = await askQuestion("Enter your name : ");
@@ -277,7 +278,7 @@ async function conn() {
                     console.log("Enter a valid name!");
                 }
 
-                //check age validation
+                // check age validation
                 let age;
                 while (true) {
                     age = Number(await askQuestion("Enter your age : "));
@@ -321,10 +322,10 @@ async function conn() {
 
                 await patientMenu(id);
             } else if (existingUser.toLowerCase() == "n") {
-                //check the existing persion ID
+                // check the existing persion ID
                 const existingId = await verifyExistingPatient();
 
-                //show patient option menu
+                // show patient option menu
                 await patientMenu(existingId);
             } else {
                 console.log("Enter valid option (Y/N) !");
