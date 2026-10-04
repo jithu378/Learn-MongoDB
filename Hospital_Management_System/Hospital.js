@@ -212,7 +212,7 @@ async function conn() {
                         // get the last appointment ID
                         const getAppointment = await appointments.find().sort({ _id: -1 }).limit(1).toArray();
 
-                        // Appointment _id auto generated
+                        // generate appointment ID
                         let APid;
                         if (getAppointment.length == 0) {
                             APid = "AP101";
@@ -239,7 +239,7 @@ async function conn() {
                         const appointmentList = await appointments.find({ patientId: getId }).toArray();
                         if (appointmentList.length == 0) {
                             console.log();
-                            console.log("No appointemnt booked");
+                            console.log("No appointment booked");
                         } else {
                             console.log();
 
@@ -264,76 +264,77 @@ async function conn() {
         }
 
         async function acceptData() {
-            while(true){
-            const existingUser = await askQuestion("Are you a new user or not (Y/N) : ");
+            while (true) {
+                const existingUser = await askQuestion("Are you a new user or not (Y/N) : ");
 
-            if (existingUser.toLowerCase() == "y") {
-                // check new user details
-                // check name validation
-                let name;
-                while (true) {
-                    name = await askQuestion("Enter your name : ");
-                    if (/^[A-Za-z ]+$/.test(name) && name.trim() !== "") {
-                        break;
+                if (existingUser.toLowerCase() == "y") {
+                    // check new user details
+                    // check name validation
+                    let name;
+                    while (true) {
+                        name = await askQuestion("Enter your name : ");
+                        if (/^[A-Za-z ]+$/.test(name) && name.trim() !== "") {
+                            break;
+                        }
+                        console.log("Enter a valid name!");
                     }
-                    console.log("Enter a valid name!");
-                }
 
-                // check age validation
-                let age;
-                while (true) {
-                    age = Number(await askQuestion("Enter your age : "));
-                    if (age > 0 && age <= 200) {
-                        break;
+                    // check age validation
+                    let age;
+                    while (true) {
+                        age = Number(await askQuestion("Enter your age : "));
+                        if (age > 0 && age <= 200) {
+                            break;
+                        }
+                        console.log("Enter a valid age!");
                     }
-                    console.log("Enter a valid age!");
-                }
 
-                // check phone validation
-                let phone;
-                while (true) {
-                    phone = await askQuestion("Enter your phone number : ");
-                    if (phone.length == 10 && !isNaN(phone)) {
-                        break;
+                    // check phone validation
+                    let phone;
+                    while (true) {
+                        phone = await askQuestion("Enter your phone number : ");
+                        if (phone.length == 10 && !isNaN(phone)) {
+                            break;
+                        }
+                        console.log("Enter a 10-digit Phone number!");
                     }
-                    console.log("Enter a 10-digit Phone number!");
-                }
 
-                // get the last patient ID from the database
-                const getPatient = await patients.find().sort({ _id: -1 }).limit(1).toArray();
+                    // get the last patient ID from the database
+                    const getPatient = await patients.find().sort({ _id: -1 }).limit(1).toArray();
 
-                let id;
-                if (getPatient.length == 0) {
-                    id = 101;
+                    let id;
+                    if (getPatient.length == 0) {
+                        id = 101;
+                    } else {
+                        id = getPatient[0]._id + 1;
+                    }
+
+                    // insert patient data
+                    const patientsData = await patients.insertOne({
+                        _id: id,
+                        patientName: name,
+                        patientAge: age,
+                        patientPhone: phone
+                    });
+
+                    console.log(`Your ID is: ${id}. You need this id for further operations!!`);
+                    console.log("Welcome");
+                    console.log();
+
+                    await patientMenu(id);
+                    break;
+                } else if (existingUser.toLowerCase() == "n") {
+                    // check the existing person's ID
+                    const existingId = await verifyExistingPatient();
+
+                    // show patient option menu
+                    await patientMenu(existingId);
+                    break;
                 } else {
-                    id = getPatient[0]._id + 1;
+                    console.log("Enter valid option (Y/N)!");
                 }
-
-                // insert patient data
-                const patientsData = await patients.insertOne({
-                    _id: id,
-                    patientName: name,
-                    patientAge: age,
-                    patientPhone: phone
-                });
-
-                console.log(`Your ID is: ${id}. You need this id for further operations!!`);
-                console.log("Welcome");
-                console.log();
-
-                await patientMenu(id);
-                break;
-            } else if (existingUser.toLowerCase() == "n") {
-                // check the existing persion ID
-                const existingId = await verifyExistingPatient();
-
-                // show patient option menu
-                await patientMenu(existingId);
-                break;
-            } else {
-                console.log("Enter valid option (Y/N) !");
             }
-        }
+
             rl.close();
         }
 
