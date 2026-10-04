@@ -182,7 +182,7 @@ async function conn() {
                         }
                     
                         // find doctors with the selected department
-                        const doctorsList = await doctors.find({ departmentId : departmentOption }).toArray();
+                        const doctorsList = await doctors.find({ departmentId : departmentData._id }).toArray();
                         // display the doctors
                         console.log();
                         for (let data of doctorsList) {
