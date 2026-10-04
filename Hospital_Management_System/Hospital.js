@@ -264,6 +264,7 @@ async function conn() {
         }
 
         async function acceptData() {
+            while(true){
             const existingUser = await askQuestion("Are you a new user or not (Y/N) : ");
 
             if (existingUser.toLowerCase() == "y") {
@@ -321,16 +322,18 @@ async function conn() {
                 console.log();
 
                 await patientMenu(id);
+                break;
             } else if (existingUser.toLowerCase() == "n") {
                 // check the existing persion ID
                 const existingId = await verifyExistingPatient();
 
                 // show patient option menu
                 await patientMenu(existingId);
+                break;
             } else {
                 console.log("Enter valid option (Y/N) !");
             }
-
+        }
             rl.close();
         }
 
