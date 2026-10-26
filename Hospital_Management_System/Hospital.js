@@ -253,7 +253,7 @@ async function conn() {
                                     minute: "2-digit",
                                     hour12: true
                                 })}`);
-                                }
+                            }
                             }
 
                         break;
